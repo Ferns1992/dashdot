@@ -1,0 +1,25 @@
+version: "3.3"
+
+services:
+  dashdot:
+    image: mauricenino/dashdot:latest
+    container_name: dashdot
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "3005:3005"
+    environment:
+      DASHDOT_PORT: 3005
+      DASHDOT_SHOW_HOST: "true"
+      DASHDOT_ALWAYS_SHOW_WSG: "true"
+      DASHDOT_ENABLE_CPU: "true"
+      DASHDOT_ENABLE_RAM: "true"
+      DASHDOT_ENABLE_STORAGE: "true"
+      DASHDOT_ENABLE_NETWORK: "true"
+      DASHDOT_ENABLE_GPU: "true"
+      DASHDOT_ENABLE_OS: "true"
+
+    volumes:
+      - /:/mnt/host:ro
+      - /proc:/proc:ro
+      - /sys:/sys:ro
